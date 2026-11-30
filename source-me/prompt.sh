@@ -12,17 +12,21 @@ unset PS1
 # export PS1="[ $GREEN\w$NC ]\n$ "
 
 
-_ps1 () {
-  if [[ "$PWD" =~ .*/deploy-[a-z-] ]]; then
-    if [ -n "$PS1_TAGGED" ]; then
-      :
-    else
-      :
+
+# IMPORTANT: remember we overwrite this on Mac OS
+if ! declare -F _ps1 >/dev/null; then
+  _ps1 () {
+    if [[ "$PWD" =~ .*/THISWONTMATCH-EVER ]]; then
+      if [ -n "$PS1_TAGGED" ]; then
+        :
+      else
+        :
+      fi
+      PS1_TAGGED=true
     fi
-    PS1_TAGGED=true
-  fi
-  PS1="$(bash-helper)"
-}
+    PS1="$(bash-helper)"
+  }
+fi
 
 if [ -n "$ZSH" ]; then
   precmd () {
@@ -43,6 +47,6 @@ else
 
   ######## leave these ↓ here - will modify PROMPT_COMMAND
   #
-  eval "$(direnv hook bash 2>/dev/null || true)"
+  source ~/Repos/scripts/source-me/direnv.sh
   eval "$(gh completion -s bash 2>/dev/null || true)"
 fi
