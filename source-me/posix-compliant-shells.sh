@@ -129,7 +129,7 @@ done
 # --------------------------------
 
 # --------------------------
-# prompt style start
+# prompt style start (and direnv hook)
 #
 
 source ~/Repos/scripts/source-me/colors.sh
