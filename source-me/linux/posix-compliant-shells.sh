@@ -193,6 +193,50 @@ edit-rizin-history () {
 
 
 # ---------------------------
+# hashcard functions START
+#
+
+_hc-reset-repo () {
+  (cd ~/Repos/scripts &&
+   git checkout -- normal-privileges_systemd_scripts/hashcards.sh)
+}
+_hc-restart() {
+  echo >&2
+
+  set -x
+  systemctl restart --user hashcards.service
+  set +x
+}
+
+hc-browse() {
+  _hc-reset-repo
+
+  (cd ~/Repos/scripts &&
+   sed -r -i 's#hashcards drill#hashcards browse#' normal-privileges_systemd_scripts/hashcards.sh)
+
+   _hc-restart
+}
+
+hc-reset() {
+  _hc-reset-repo
+  _hc-restart
+}
+hc-drill-deck () {
+  local deck_name="$1"
+
+  _hc-reset-repo
+  (cd ~/Repos/scripts &&
+   sed -r -i "s#(hashcards drill)#\1 --from-deck $deck_name#" normal-privileges_systemd_scripts/hashcards.sh)
+
+   _hc-restart
+}
+
+#
+# hashcard functions END
+# ---------------------------
+
+
+# ---------------------------
 # git helpers START
 #
 
