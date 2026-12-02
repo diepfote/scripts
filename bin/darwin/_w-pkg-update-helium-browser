@@ -9,7 +9,7 @@ shopt -s failglob  # error on unexpaned globs
 
 echo -e '\n--------\nhelium-browser version check\n'  >&2
 
-upstream_latest_tag="$(curl -s -L https://api.github.com/repos/imputnet/helium-macos/releases/latest | jq -r .name)"
+upstream_latest_tag="$(curl --netrc -s -L https://api.github.com/repos/imputnet/helium-macos/releases/latest | jq -r .name)"
 
 installed_version="$(/Applications/Helium.app/Contents/MacOS/Helium --version | awk '{ print $2 }')"
 
