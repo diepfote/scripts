@@ -226,7 +226,7 @@ hc-drill-deck () {
 
   _hc-reset-repo
   (cd ~/Repos/scripts &&
-   sed -r -i "s#(hashcards drill)#\1 --from-deck $deck_name#" normal-privileges_systemd_scripts/hashcards.sh)
+   sed -r -i "s#(hashcards drill)#\1 --from-deck '$deck_name'#" normal-privileges_systemd_scripts/hashcards.sh)
 
    _hc-restart
 }
