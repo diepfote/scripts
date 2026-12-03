@@ -5,8 +5,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _mutt_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/.mutt"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/.mutt" _complete_files_and_dirs
 }
 
 complete -o filenames -F _mutt_complete new-mutt

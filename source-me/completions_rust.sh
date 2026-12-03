@@ -5,8 +5,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _rust_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/Repos/rust/tools"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/Repos/rust/tools" _complete_files_and_dirs
 }
 
 complete -o filenames -F _rust_complete new-rust

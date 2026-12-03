@@ -256,7 +256,7 @@ _complete_files_and_dirs_helper () {
   # This file is licensed under the GPLv2+. Please see COPYING for more information.
 	prefix="${DIR_TO_COMPLETE:-$HOME/Repos/scripts}"
 	prefix="${prefix%/}/"
-	suffix=".gpg"
+	suffix="${FILE_SUFFIX_TO_REMOVE:-.gpg}"
 	autoexpand=${1:-0}
 
 	local IFS=$'\n'

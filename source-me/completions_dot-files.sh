@@ -5,8 +5,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _dot-files_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/Repos/dot-files"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/Repos/dot-files" _complete_files_and_dirs
 }
 
 complete -o filenames -F _dot-files_complete checkout-dot-files

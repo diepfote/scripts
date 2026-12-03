@@ -5,8 +5,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _cheats_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/Repos/cheatsheets"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/Repos/cheatsheets" _complete_files_and_dirs
 }
 
 complete -o filenames -F _cheats_complete cheat

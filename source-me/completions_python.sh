@@ -6,8 +6,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _py_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/Repos/python/tools"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/Repos/python/tools" _complete_files_and_dirs
 }
 
 complete -o filenames -F _py_complete new-python

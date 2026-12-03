@@ -5,8 +5,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _zig_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/Repos/zig/tools"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/Repos/zig/tools" _complete_files_and_dirs
 }
 
 complete -o filenames -F _zig_complete new-zig

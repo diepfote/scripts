@@ -5,8 +5,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _firejail_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/.config/firejail"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/.config/firejail" _complete_files_and_dirs
 }
 
 complete -o filenames -F _firejail_complete new-firejail

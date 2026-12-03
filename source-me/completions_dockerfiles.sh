@@ -5,8 +5,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _dockerfiles_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/Repos/dockerfiles"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/Repos/dockerfiles" DO_NOT_ADD_SLASH_AFTER_DIR=true _complete_files_and_dirs
 }
 
 complete -o filenames -F _dockerfiles_complete new-docker

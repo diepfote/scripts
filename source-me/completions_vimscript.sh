@@ -5,8 +5,7 @@ source "$script_dir/source-me/common-functions.sh"
 
 _vimscript_complete ()
 {
-  export DIR_TO_COMPLETE="$HOME/.vim"
-  _complete_files_and_dirs
+  DIR_TO_COMPLETE="$HOME/.vim" _complete_files_and_dirs
 }
 
 complete -o filenames -F _vimscript_complete new-vim
