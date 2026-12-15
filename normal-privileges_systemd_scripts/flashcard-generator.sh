@@ -15,5 +15,5 @@ flash="$(~/.bin/read-ini-setting ~/.config/personal/services.conf flashcards fla
 for f in "$voc"/*.txt; do echo ---; echo "$f:"; ~/Repos/python/tools/bin/flashcard-gen "$f" > "$flash"/"$(basename "$f" | sed -r 's#.txt$#.md#')"; done 
 
 # sync only active cards
-for f in ~/flashcards/*.md; do cp "$flash"/"$(basename "$f")" ~/flashcards/; done 
+for f in ~/flashcards/*.md; do fl="$flash"/"$(basename "$f")"; set -x; cp "$fl"  ~/flashcards/; set +x; done
 

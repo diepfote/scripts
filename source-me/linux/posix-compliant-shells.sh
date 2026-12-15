@@ -46,6 +46,8 @@ alias ips="ip addr |  awk '/inet/ { sub(/inet6? (addr:)? ?/, \"\"); print \$1 }'
 alias cdRV='cd /tmp/automounts/rsync.net/Media/Video-Files/Videos'
 alias cdRM='cd /tmp/automounts/rsync.net/Media/Video-Files/Movies-Series'
 alias cdRP='cd /tmp/automounts/rsync.net/Media/Podcasts-Only'
+alias cdf='cd ~/flashcards/'
+alias cdF='cd /tmp/automounts/rsync.net/flashcards/'
 
 
 pacman-last-actions () {
@@ -200,7 +202,7 @@ _hc-reset-repo () {
   (cd ~/Repos/scripts &&
    git checkout -- normal-privileges_systemd_scripts/hashcards.sh)
 }
-_hc-restart() {
+hc-restart() {
   echo >&2
 
   set -x
@@ -208,18 +210,22 @@ _hc-restart() {
   set +x
 }
 
+hc-sync() {
+  ~/Repos/scripts/normal-privileges_systemd_scripts/flashcard-generator.sh
+  hc-restart
+}
 hc-browse() {
   _hc-reset-repo
 
   (cd ~/Repos/scripts &&
    sed -r -i 's#hashcards drill#hashcards browse#' normal-privileges_systemd_scripts/hashcards.sh)
 
-   _hc-restart
+   hc-restart
 }
 
 hc-reset() {
   _hc-reset-repo
-  _hc-restart
+  hc-restart
 }
 hc-drill-deck () {
   local deck_name="$1"
@@ -228,7 +234,7 @@ hc-drill-deck () {
   (cd ~/Repos/scripts &&
    sed -r -i "s#(hashcards drill)#\1 --from-deck '$deck_name'#" normal-privileges_systemd_scripts/hashcards.sh)
 
-   _hc-restart
+   hc-restart
 }
 
 #
