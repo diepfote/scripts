@@ -10,8 +10,8 @@ shopt -s inherit_errexit  # Bash disables set -e in command substitution by defa
 
 
 # set -x
-# cleanup () { set +x; }
-# trap cleanup EXIT
+cleanup () { set +x; }
+trap cleanup EXIT
 
 
 GIT=(/opt/homebrew/bin/git)
@@ -110,8 +110,21 @@ push () {
   "${GIT[@]}" push "$@"
 }
 
+clone () {
+  local additional_args=(--filter=blob:none)
+  if [ $# -gt 1 ]; then
+    # do not mess with the command if the user supplied multiple
+    # arguments
+    additional_args=()
+  fi
+
+  set -x
+  "${GIT[@]}" clone "${additional_args[@]}" "$@"
+  set +x
+}
 
 
+CLONE=''
 COMMIT=''
 CHECKOUT=''
 PUSH=''
@@ -121,6 +134,11 @@ key="$1"
     # be sure to add any alias here
     commit|co)
     COMMIT=true
+    shift
+    ;;
+
+    clone)
+    CLONE=true
     shift
     ;;
 
@@ -160,6 +178,10 @@ elif [ -n "$CHECKOUT" ]; then
 elif [ -n "$COMMIT" ]; then
 
   commit "$@"
+
+elif [ -n "$CLONE" ]; then
+
+  clone "$@"
 
 else
 
