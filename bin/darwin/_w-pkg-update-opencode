@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC1090
+
+set -o pipefail  # propagate errors
+set -u  # exit on undefined
+set -e  # exit on non-zero return value
+#set -f  # disable globbing/filename expansion
+shopt -s failglob  # error on unexpaned globs
+
+echo -e '\n--------\nopencode version check\n'  >&2
+
+upstream_latest_tag="$(curl --netrc -s -L https://api.github.com/repos/anomalyco/opencode/releases/latest | jq -r .name | sed 's#v##')"
+
+installed_version="$(~/.opencode/bin/opencode update --version | awk '{ print $2 }' | sed 's#v##')"
+
+if [ "$installed_version" != "$upstream_latest_tag" ]; then
+  echo "[!] Opencode version does not match upstream. $installed_version < $upstream_latest_tag."
+  osascript -e 'display notification "Update required" with title "_w-pkg-update-opencode" subtitle "Opencode"'
+else
+  echo "[.] Opencode up-to-date."
+fi
+

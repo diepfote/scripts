@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC1090
+
+set -o pipefail  # propagate errors
+set -u  # exit on undefined
+set -e  # exit on non-zero return value
+#set -f  # disable globbing/filename expansion
+shopt -s failglob  # error on unexpaned globs
+
+echo -e '\n--------\nGithub Copilot Desktop version check\n'  >&2
+
+upstream_latest_tag="$(curl --netrc -s -L https://api.github.com/repos/github/app/releases/latest | jq -r .name | sed 's#v##')"
+
+installed_version="$(/Applications/GitHub\ Copilot.app/Contents/MacOS/github --version | awk '{ print $2 }')"
+
+if [ "$installed_version" != "$upstream_latest_tag" ]; then
+  echo "[!] Github Copilot Desktop version does not match upstream. $installed_version < $upstream_latest_tag."
+  osascript -e 'display notification "Update required" with title "_w-pkg-update-github-copilot-desktop" subtitle "Github Copilot Desktop"'
+else
+  echo "[.] Github Copilot Desktop up-to-date."
+fi
+
