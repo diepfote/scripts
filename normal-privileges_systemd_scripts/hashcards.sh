@@ -10,7 +10,9 @@ shopt -s failglob  # error on unexpaned globs
 trap cleanup EXIT
 cleanup () { kill "$hashcards_pid"; }
 
-~/.bin/hashcards drill --open-browser false ~/flashcards &
+flash="$(~/.bin/read-ini-setting ~/.config/personal/services.conf flashcards flashcard-gen)"
+
+~/.bin/hashcards drill --open-browser false "$flash" &
 hashcards_pid=$!
 
 
