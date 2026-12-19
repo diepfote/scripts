@@ -150,6 +150,11 @@ fi
 #
 
 
+voc() {
+ local _voc="$(~/.bin/read-ini-setting ~/.config/personal/services.conf voc flashcard-gen)"
+ rg "$@" "$_voc"
+}
+
 alias rsync='command rsync -h --info=progress2'
 
 # STARDICT START
