@@ -249,6 +249,30 @@ w-checked-in () {
 }
 
 
-flash () {
+# ---------------------------
+# hashcard functions START
+#
+
+hc-sync () {
   ~/Repos/scripts/normal-privileges_systemd_scripts/flashcard-generator.sh
 }
+
+hc-browse() {
+  local flash
+  flash="$(~/.bin/read-ini-setting ~/.config/personal/services.conf flashcards flashcard-gen)"
+
+  hashcards browse "$flash"
+}
+
+hc-drill-deck () {
+  local flash deck_name
+
+  deck_name="$1"
+  flash="$(~/.bin/read-ini-setting ~/.config/personal/services.conf flashcards flashcard-gen)"
+
+  hashcards drill --from-deck "$deck_name" "$flash"
+}
+
+#
+# hashcard functions END
+# ---------------------------
