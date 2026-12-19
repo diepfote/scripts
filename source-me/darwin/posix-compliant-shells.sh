@@ -26,6 +26,8 @@ _add_to_PATH "/opt/homebrew/opt/gnu-getopt/bin"
 _add_to_MANPATH "/opt/homebrew/opt/gnu-getopt/share/man"
 
 
+_add_to_PATH "$HOME/.opencode/bin"
+
 # ---------------------------------------------------------------
 # PYTHON SECTION START
 #
