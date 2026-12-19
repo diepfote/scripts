@@ -249,3 +249,6 @@ w-checked-in () {
 }
 
 
+flash () {
+  ~/Repos/scripts/normal-privileges_systemd_scripts/flashcard-generator.sh
+}
