@@ -6,6 +6,10 @@ set -e  # exit on non-zero return value
 #set -f  # disable globbing/filename expansion
 shopt -s failglob  # error on unexpaned globs
 
+cleanup () {
+  set +x
+}
+trap cleanup EXIT
 
 docx="$(~/.bin/read-ini-setting ~/.config/personal/services.conf docx flashcard-gen)"
 voc="$(~/.bin/read-ini-setting ~/.config/personal/services.conf voc flashcard-gen)"
@@ -57,6 +61,7 @@ done
 
 # regenerate flashcards
 gen_failures=/tmp/flashcard-gen-failures.txt
+echo >&2
 echo "Open $gen_failures to check for txt to md translation failures"  >&2
 echo -n > "$gen_failures"
 for f in "$voc"/*.txt; do
@@ -66,3 +71,10 @@ for f in "$voc"/*.txt; do
 done
 
 
+if command -v rumdl >/dev/null 2>&1; then
+  echo >&2
+  echo -n '[.] running rumdl check (markdown linter)' >&2
+  rumdl check --disable MD012,MD032,MD009,MD013,MD041,MD064,MD038 "$flash"
+else
+  echo "[.] rumdl not installed, skipping markdown lint" >&2
+fi
