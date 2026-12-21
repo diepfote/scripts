@@ -7,9 +7,11 @@ set -e  # exit on non-zero return value
 shopt -s failglob  # error on unexpaned globs
 
 cleanup () {
+  rm -r "$tmpdir_rumdl"
   set +x
 }
 trap cleanup EXIT
+tmpdir_rumdl="$(mktemp -d)"
 
 docx="$(~/.bin/read-ini-setting ~/.config/personal/services.conf docx flashcard-gen)"
 voc="$(~/.bin/read-ini-setting ~/.config/personal/services.conf voc flashcard-gen)"
@@ -72,9 +74,23 @@ done
 
 
 if command -v rumdl >/dev/null 2>&1; then
+
+  rumdl_log="$tmpdir_rumdl"/rudml_run.txt
+
+
   echo >&2
   echo -n '[.] running rumdl check (markdown linter)' >&2
-  rumdl check --disable MD012,MD032,MD009,MD013,MD041,MD064,MD038 "$flash"
+
+  if ! rumdl check --disable MD012,MD032,MD009,MD013,MD041,MD064,MD038 "$flash" 2>&1 > "$rumdl_log"; then
+    if [ "$(uname)" != Darwin ]; then
+      ntf send -t 'flashcard-gen failure' "rumdl errors: $(echo; sed 's#.*flashcards/##' "$rumdl_log")"
+    else
+      echo >&2; sed 's#.*flashcards/##' "$rumdl_log" >&2
+    fi
+  else
+    echo >&2
+  fi
+
 else
   echo "[.] rumdl not installed, skipping markdown lint" >&2
 fi
