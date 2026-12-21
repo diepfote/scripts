@@ -23,7 +23,17 @@ rm "$docx"/*.txt
 # only sync .docx in the root dir, anything else is ignored
 rclone sync gdrive: "$docx"  --filter "+ /*.docx" --filter "- **"
 
-for f in "$docx"/*.docx; do docx2txt "$f"; done
+for f in "$docx"/*.docx; do
+
+  if [[ "$f" =~ .*scratchpad.* ]]; then
+    echo "[.] skip docx conversion for voc $f"  >&2
+    continue
+  else
+    echo "[.] voc $f"  >&2
+  fi
+
+  docx2txt "$f" |& grep -vE 'Text extracted from|\s*' || true
+done
 
 # gdrive sync END
 # ----------------
@@ -38,12 +48,6 @@ for f in "$docx"/"Flashcards -"*.txt; do
 done
 
 for f in "$docx"/"vocabulary -"*.txt; do
-  if [[ "$f" =~ .*scratchpad.* ]]; then
-    echo "[.] skip voc $f"  >&2
-    continue
-  else
-    echo "[.] voc $f"  >&2
-  fi
 
   # remove the prefix
   new_name="$(basename "$f" | sed 's#vocabulary - ##')"
@@ -52,6 +56,13 @@ done
 
 
 # regenerate flashcards
-for f in "$voc"/*.txt; do echo ---; echo "$f:"; ~/Repos/python/tools/bin/flashcard-gen "$f" > "$flash"/"$(basename "$f" | sed -r 's#.txt$#.md#')"; done 
+gen_failures=/tmp/flashcard-gen-failures.txt
+echo "Open $gen_failures to check for txt to md translation failures"  >&2
+echo -n > "$gen_failures"
+for f in "$voc"/*.txt; do
+  echo --- >> "$gen_failures"
+  echo "$f:" >> "$gen_failures";
+  ~/Repos/python/tools/bin/flashcard-gen "$f" > "$flash"/"$(basename "$f" | sed -r 's#.txt$#.md#')" 2>> "$gen_failures"
+done
 
 
