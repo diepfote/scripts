@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# all of these stem from https://www.shellcheck.net/wiki/
+set -o pipefail  # propagate errors
+set -u  # exit on undefined
+set -e  # exit on non-zero return value
+#set -f  # disable globbing/filename expansion
+shopt -s failglob  # error on unexpaned globs
+shopt -s inherit_errexit  # Bash disables set -e in command substitution by default; reverse this behavior
+
+cleanup () {
+  kill "$mdopen_pid" "$chrome_debug_pid"
+}
+trap cleanup EXIT
+
+
+file="$1"
+bname="$(basename "$file")"
+
+mdopen "$file" NO_BOWSER  & # Bowser is bad
+mdopen_pid=$!
+
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome   --remote-debugging-port=9222 --user-data-dir="$HOME/chrome-debug" "http://localhost:5032/${bname}" &
+chrome_debug_pid=$!
+
+
+echo "$file" | entr mdopen-reload-tab

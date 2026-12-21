@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+# all of these stem from https://www.shellcheck.net/wiki/
+set -o pipefail  # propagate errors
+set -u  # exit on undefined
+set -e  # exit on non-zero return value
+#set -f  # disable globbing/filename expansion
+shopt -s failglob  # error on unexpaned globs
+shopt -s inherit_errexit  # Bash disables set -e in command substitution by default; reverse this behavior
+
+
+file="$1"
+dir="$(dirname "$file")"
+bname="$(basename "$file")"
+
+if [ $# -gt 1 ]; then
+  # disable browser by passing more than one argument
+  #
+  # NONE is bogus and will result in an error when trying to open
+  # the browser but the website will be served regardless
+  browser=NONE
+else
+  browser="$(~/.bin/read-ini-setting ~/.config/personal/services.conf browser mdopen)"
+fi
+
+(cd "$dir" && set -x && ~/.cargo/bin/mdopen --browser "$browser" "$bname")

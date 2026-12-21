@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# all of these stem from https://www.shellcheck.net/wiki/
+set -o pipefail  # propagate errors
+set -u  # exit on undefined
+set -e  # exit on non-zero return value
+#set -f  # disable globbing/filename expansion
+shopt -s failglob  # error on unexpaned globs
+shopt -s inherit_errexit  # Bash disables set -e in command substitution by default; reverse this behavior
+
+# find mdopen tab py port
+id=$(curl -s localhost:9222/json | jq -r 'first(.[] | select(.url | startswith("http://localhost:5032"))) | .id')
+
+# trigger a reload via websocket
+# this requires a chrome browser started with a debug remote port
+# -> mdopen-entr
+echo '{"id":1,"method":"Page.reload"}' | websocat "ws://localhost:9222/devtools/page/$id"
+
+
